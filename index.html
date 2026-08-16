@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>addo Moda</title>
+    <meta
+      name="description"
+      content="IGDALYAH is an island-rooted luxury label. Shop Issue 3: looped denim, beaded lace and hand-finished knitwear, made in limited runs."
+    />
+    <meta property="og:title" content="IGDALYAH — Island Luxury Ready-to-Wear" />
+    <meta
+      property="og:description"
+      content="Shop Issue 3: looped denim, beaded lace and hand-finished knitwear, made in limited runs."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <!-- Announcement bar -->
+    <div class="announce">
+      <button class="announce__arrow" data-announce="prev" aria-label="Previous announcement">&#8249;</button>
+      <div class="announce__track">
+        <p class="announce__item is-active">Free standard shipping on all orders over $900</p>
+        <p class="announce__item">Collab capsule is live — limited, no restocks</p>
+        <p class="announce__item">Issue 3 is now live — limited quantities available</p>
+      </div>
+      <button class="announce__arrow" data-announce="next" aria-label="Next announcement">&#8250;</button>
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+      <button class="icon-btn burger" id="menuOpen" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="logo" href="#top">addo</a>
+      <nav class="header__actions">
+        <button class="icon-btn" aria-label="Region: United States">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.3">
+            <circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18" />
+          </svg>
+        </button>
+        <button class="icon-btn" id="searchOpen" aria-label="Search">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.3">
+            <circle cx="11" cy="11" r="7" /><path d="m20 20-3.6-3.6" />
+          </svg>
+        </button>
+        <a class="icon-btn" href="#account" aria-label="Account">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.3">
+            <circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
+          </svg>
+        </a>
+        <button class="icon-btn cart-btn" id="cartOpen" aria-label="Open cart">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.3">
+            <path d="M6 8h12l-1 12H7L6 8Z" /><path d="M9 8a3 3 0 0 1 6 0" />
+          </svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Slide-out menu -->
+    <div class="overlay" id="overlay"></div>
+    <aside class="drawer drawer--left" id="menuDrawer" aria-hidden="true">
+      <div class="drawer__head">
+        <span>Menu</span>
+        <button class="icon-btn" data-close aria-label="Close menu">&times;</button>
+      </div>
+      <nav class="drawer__nav">
+        <a href="#new">Issue 3</a>
+        <a href="#restock">Back in stock</a>
+        <a href="#denim">Denim</a>
+        <a href="#accessories">Accessories</a>
+        <a href="#collections">Collections</a>
+        <a href="#about">About</a>
+        <a href="https://www.instagram.com/ado_coutures/">Contact</a>
+      </nav>
+      <div class="drawer__foot">
+        <a href="#instagram">Instagram</a><a href="#tiktok">TikTok</a>
+      </div>
+    </aside>
+
+    <!-- Cart -->
+    <aside class="drawer drawer--right" id="cartDrawer" aria-hidden="true">
+      <div class="drawer__head">
+        <span>Cart</span>
+        <button class="icon-btn" data-close aria-label="Close cart">&times;</button>
+      </div>
+      <div class="cart__body" id="cartBody"><p class="cart__empty">Your cart is empty</p></div>
+      <div class="cart__foot">
+        <div class="cart__total"><span>Subtotal</span><span id="cartTotal">$0.00 USD</span></div>
+        <button class="btn btn--block">Checkout</button>
+      </div>
+    </aside>
+
+    <!-- Search -->
+    <div class="search" id="search" aria-hidden="true">
+      <form class="search__form" onsubmit="return false">
+        <input type="search" id="searchInput" placeholder="Search products" aria-label="Search products" />
+        <button class="icon-btn" id="searchClose" aria-label="Close search">&times;</button>
+      </form>
+      <ul class="search__results" id="searchResults"></ul>
+    </div>
+
+    <main id="top">
+
+      <!-- Hero -->
+
+      <section class="hero">
+        <img src="images/grupo.jpg" alt="Model in a sculptural black gown in front of a painted island storefront" />
+        <div class="hero__inner">
+          <h1>Creamos la moda con el Alma</h1>
+          <a class="btn btn--light" href="#new">Tienda</a>
+        </div>
+      </section>
+
+      <!-- Back in stock carousel -->
+      <section class="section" id="restock">
+        <p class="eyebrow">Nuestros productos recientes</p>
+        <div class="section__head">
+          <h2>Stock</h2>
+          <div class="carousel__nav">
+            <button class="round-btn" data-slide="restockRail" data-dir="-1" aria-label="Previous">&#8249;</button>
+            <button class="round-btn" data-slide="restockRail" data-dir="1" aria-label="Next">&#8250;</button>
+          </div>
+        </div>
+        <div class="rail" id="restockRail" data-grid="restock"></div>
+      </section>
+
+      <!-- Issue 3 -->
+      <section class="section section--flush" id="new">
+        <div class="banner">
+          <img src="images/addo-138.jpg" alt="Gold hibiscus brooch on dark fabric" loading="lazy" />
+          <h2 class="banner__title">Issue 3</h2>
+        </div>
+        <div class="section__head section__head--pad">
+          <span></span>
+          <div class="carousel__nav">
+            <button class="round-btn" data-slide="issueRail" data-dir="-1" aria-label="Previous">&#8249;</button>
+            <button class="round-btn" data-slide="issueRail" data-dir="1" aria-label="Next">&#8250;</button>
+          </div>
+        </div>
+        <div class="rail" id="issueRail" data-grid="issue"></div>
+        <div class="center"><a class="btn btn--outline" href="#collections">VER TODO</a></div>
+      </section>
+
+      <!-- Editorial split -->
+      <section class="editorial" id="denim">
+        <img src="images/addo-225.jpg" alt="Model wearing a printed headwrap on an island street" loading="lazy" />
+        <div class="editorial__copy">
+          <h2>La Marca</h2>
+          <p>El nombre de la marca 'addo' nace de mi propio nombre, 'Adela'. Nuestra filosofía es fusionar la esencia de la moda africana con el estilo occidental y europeo, creando una mezcla única</p>
+          <a class="btn btn--outline" href="#collections">Colecciones</a>
+        </div>
+      </section>
+
+      <!-- Accessories -->
+      <section class="feature" id="accessories">
+        <img src="images/addo-152.jpg" alt="Gold hibiscus flower brooch" loading="lazy" />
+        <div class="feature__copy">
+          <p>
+            Creamos moda con identidad. Explora nuestra variedad de productos, desde camisetas y bolsas hasta pulseras, donde la artesanía africana se fusiona con el estilo occidental
+          </p>
+          <a class="btn btn--light" href="#new">ACCESORIOS DE LA TIENDA</a>
+        </div>
+      </section>
+
+      <!-- Collections -->
+      <section class="section" id="collections">
+        <div class="section__head"><h2>Colecciones</h2></div>
+        <div class="tiles">
+          <a class="tile" href="#new"><img src="images/addo-229.jpg" alt="Unisex knitwear set" loading="lazy" /><span>Unisex</span></a>
+          <a class="tile" href="#new"><img src="images/addo-237.jpg" alt="Denim co-ord set" loading="lazy" /><span>Co-ord Sets</span></a>
+        </div>
+      </section>
+
+      <!-- Newsletter -->
+      <section class="newsletter" id="about">
+        <h2>Únete al mundo "addo"</h2>
+        <p>Acceso anticipado a nuestras colecciones, reposiciones e historias sobre la fusión de la moda africana y occidental.</p>
+        <form class="newsletter__form" id="newsletterForm">
+          <input type="email" required placeholder="Email address" aria-label="Email address" />
+          <button class="btn">Unirme</button>
+        </form>
+        <p class="newsletter__msg" id="newsletterMsg" role="status"></p>
+      </section>
+    </main>
+
+    <footer class="footer" id="contact">
+      <div class="footer__cols">
+        <div>
+          <h3>Shop</h3>
+          <a href="#new">Issue 3</a><a href="#denim">Denim</a><a href="#accessories">Accessories</a>
+        </div>
+        <div>
+          <h3>Help</h3>
+          <a href="#contact">Shipping</a><a href="#contact">Returns</a><a href="#contact">Size guide</a>
+        </div>
+        <div>
+          <h3>House</h3>
+          <a href="#about">About</a><a href="#contact">Stockists</a><a href="https://www.instagram.com/ado_coutures/">Contact</a>
+        </div>
+      </div>
+      <div class="footer__bar">
+        <span>&copy; <span id="year"></span>addo</span>
+      </div>
+    </footer>
+
+    <a
+    class="chat"
+    href="https://www.instagram.com/ado_coutures/"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Instagram">
+    <i class="fa-brands fa-instagram"></i>
+   </a>
+   <script src="https://kit.fontawesome.com/YOUR_KIT_CODE.js" crossorigin="anonymous"></script>
+
+    <script src="site.js"></script>
+  </body>
+</html>
